@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportNews - Últimas Noticias Deportivas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #dc2626;
+            --accent: #059669;
+            --dark: #111827;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 2rem 0;
+            color: var(--dark);
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Sección 1: Resultados en Vivo */
+        .live-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .match-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9fafb;
+            transition: all 0.3s;
+        }
+        
+        .match-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .team {
+            display: flex;
+            align-items: center;
+            width: 40%;
+        }
+        
+        .team-logo {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            background-color: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .team-name {
+            font-weight: 500;
+        }
+        
+        .score {
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 20%;
+            text-align: center;
+        }
+        
+        .match-status {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .live-badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        /* Sección 2: Selector de Liga */
+        .league-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .league-btn {
+            background-color: #e5e7eb;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .league-btn:hover {
+            background-color: #d1d5db;
+        }
+        
+        .league-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .league-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .league-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .league-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .league-table tr:hover {
+            background-color: #f9fafb;
+        }
+        
+        .team-row {
+            display: flex;
+            align-items: center;
+        }
+        
+        .team-row .team-logo {
+            margin-right: 10px;
+        }
+        
+        /* Sección 3: Noticias Destacadas */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .news-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 15px;
+        }
+        
+        .news-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .news-excerpt {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+        
+        /* Sección 4: Calendario de Partidos */
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .calendar-btn:hover {
+            background-color: #1e40af;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .calendar-day {
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            padding: 10px;
+            min-height: 100px;
+            background-color: #f9fafb;
+        }
+        
+        .calendar-day.header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            min-height: auto;
+        }
+        
+        .calendar-day.empty {
+            background-color: #f3f4f6;
+        }
+        
+        .match-indicator {
+            background-color: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        /* Sección 5: Estadísticas de Jugadores */
+        .stats-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stats-filter {
+            background-color: #e5e7eb;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .stats-filter:hover {
+            background-color: #d1d5db;
+        }
+        
+        .stats-filter.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .player-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9fafb;
+            transition: all 0.3s;
+        }
+        
+        .player-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .player-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .player-info {
+            flex-grow: 1;
+        }
+        
+        .player-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .player-team {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .player-stats-details {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 1rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .calendar-day.header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-futbol"></i>
+                    SportNews
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#live-scores">Resultados</a></li>
+                        <li><a href="#league-standings">Ligas</a></li>
+                        <li><a href="#news-highlights">Noticias</a></li>
+                        <li><a href="#match-calendar">Calendario</a></li>
+                        <li><a href="#player-stats">Estadísticas</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Últimas Noticias y Resultados Deportivos</h1>
+        
+        <!-- Sección 1: Resultados en Vivo -->
+        <section id="live-scores">
+            <h2><i class="fas fa-running"></i>1. Resultados en Vivo</h2>
+            <p>Sigue los partidos en tiempo real:</p>
+            
+            <div class="live-scores">
+                <div class="match-card">
+                    <div class="match-header">
+                        <span>LaLiga - Jornada 28</span>
+                        <span class="live-badge">EN VIVO</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">RM</div>
+                            <div class="team-name">Real Madrid</div>
+                        </div>
+                        <div class="score">2 - 1</div>
+                        <div class="team">
+                            <div class="team-name">Barcelona</div>
+                            <div class="team-logo">FCB</div>
+                        </div>
+                    </div>
+                    <div class="match-status">
+                        <span>65'</span>
+                        <span>Estadio Santiago Bernabéu</span>
+                    </div>
+                </div>
+                
+                <div class="match-card">
+                    <div class="match-header">
+                        <span>Premier League - Jornada 30</span>
+                        <span class="live-badge">EN VIVO</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">MCI</div>
+                            <div class="team-name">Manchester City</div>
+                        </div>
+                        <div class="score">1 - 0</div>
+                        <div class="team">
+                            <div class="team-name">Liverpool</div>
+                            <div class="team-logo">LIV</div>
+                        </div>
+                    </div>
+                    <div class="match-status">
+                        <span>42'</span>
+                        <span>Etihad Stadium</span>
+                    </div>
+                </div>
+                
+                <div class="match-card">
+                    <div class="match-header">
+                        <span>Serie A - Jornada 29</span>
+                        <span>Finalizado</span>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">JUV</div>
+                            <div class="team-name">Juventus</div>
+                        </div>
+                        <div class="score">0 - 2</div>
+                        <div class="team">
+                            <div class="team-name">Inter</div>
+                            <div class="team-logo">INT</div>
+                        </div>
+                    </div>
+                    <div class="match-status">
+                        <span>FT</span>
+                        <span>Allianz Stadium</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="calendar-btn" style="margin-top: 15px; width: 100%;" id="refresh-scores">
+                <i class="fas fa-sync-alt"></i> Actualizar Resultados
+            </button>
+        </section>
+        
+        <!-- Sección 2: Tabla de Posiciones por Liga -->
+        <section id="league-standings">
+            <h2><i class="fas fa-trophy"></i>2. Tablas de Posiciones</h2>
+            <p>Selecciona una liga para ver su clasificación:</p>
+            
+            <div class="league-selector">
+                <button class="league-btn active" data-league="laliga">LaLiga</button>
+                <button class="league-btn" data-league="premier">Premier League</button>
+                <button class="league-btn" data-league="seriea">Serie A</button>
+                <button class="league-btn" data-league="bundesliga">Bundesliga</button>
+                <button class="league-btn" data-league="ligue1">Ligue 1</button>
+            </div>
+            
+            <div class="league-table-container">
+                <table class="league-table" id="laliga-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Equipo</th>
+                            <th>PJ</th>
+                            <th>PG</th>
+                            <th>PE</th>
+                            <th>PP</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">RM</div>
+                                    <div>Real Madrid</div>
+                                </div>
+                            </td>
+                            <td>28</td>
+                            <td>21</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td>68</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">FCB</div>
+                                    <div>Barcelona</div>
+                                </div>
+                            </td>
+                            <td>28</td>
+                            <td>19</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td>63</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">ATM</div>
+                                    <div>Atlético Madrid</div>
+                                </div>
+                            </td>
+                            <td>28</td>
+                            <td>17</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>55</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <table class="league-table" id="premier-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Equipo</th>
+                            <th>PJ</th>
+                            <th>PG</th>
+                            <th>PE</th>
+                            <th>PP</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">ARS</div>
+                                    <div>Arsenal</div>
+                                </div>
+                            </td>
+                            <td>30</td>
+                            <td>22</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>70</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">MCI</div>
+                                    <div>Manchester City</div>
+                                </div>
+                            </td>
+                            <td>29</td>
+                            <td>20</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td>65</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="team-row">
+                                    <div class="team-logo">LIV</div>
+                                    <div>Liverpool</div>
+                                </div>
+                            </td>
+                            <td>29</td>
+                            <td>19</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td>64</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Sección 3: Noticias Destacadas -->
+        <section id="news-highlights">
+            <h2><i class="far fa-newspaper"></i>3. Noticias Destacadas</h2>
+            <p>Las últimas noticias del mundo del deporte:</p>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Fútbol" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">El Clásico termina con victoria del Real Madrid</h3>
+                        <p class="news-excerpt">El Real Madrid se impuso 2-1 al Barcelona en un emocionante clásico lleno de alternativas.</p>
+                        <div class="news-meta">
+                            <span>Hace 2 horas</span>
+                            <span>Fútbol</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Baloncesto" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">Los Lakers consiguen una victoria crucial</h3>
+                        <p class="news-excerpt">Los Angeles Lakers vencieron a los Warriors en un partido clave para los playoffs.</p>
+                        <div class="news-meta">
+                            <span>Hace 5 horas</span>
+                            <span>Baloncesto</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Tenis" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">Nadal anuncia su regreso a las pistas</h3>
+                        <p class="news-excerpt">El tenista español Rafael Nadal confirmó su participación en el próximo torneo de Montecarlo.</p>
+                        <div class="news-meta">
+                            <span>Hace 1 día</span>
+                            <span>Tenis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="calendar-btn" style="margin-top: 15px; width: 100%;">
+                <i class="fas fa-plus"></i> Cargar Más Noticias
+            </button>
+        </section>
+        
+        <!-- Sección 4: Calendario de Partidos -->
+        <section id="match-calendar">
+            <h2><i class="far fa-calendar-alt"></i>4. Calendario de Partidos</h2>
+            <p>Próximos encuentros de las principales ligas:</p>
+            
+            <div class="calendar-controls">
+                <h3>Abril 2023</h3>
+                <div class="calendar-nav">
+                    <button class="calendar-btn" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <button class="calendar-btn" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="calendar-grid">
+                <div class="calendar-day header">Lun</div>
+                <div class="calendar-day header">Mar</div>
+                <div class="calendar-day header">Mié</div>
+                <div class="calendar-day header">Jue</div>
+                <div class="calendar-day header">Vie</div>
+                <div class="calendar-day header">Sáb</div>
+                <div class="calendar-day header">Dom</div>
+                
+                <div class="calendar-day empty"></div>
+                <div class="calendar-day empty"></div>
+                <div class="calendar-day empty"></div>
+                <div class="calendar-day empty"></div>
+                <div class="calendar-day empty"></div>
+                <div class="calendar-day">
+                    1
+                    <div class="match-indicator">3 partidos</div>
+                </div>
+                <div class="calendar-day">
+                    2
+                    <div class="match-indicator">5 partidos</div>
+                </div>
+                
+                <div class="calendar-day">3</div>
+                <div class="calendar-day">4</div>
+                <div class="calendar-day">
+                    5
+                    <div class="match-indicator">2 partidos</div>
+                </div>
+                <div class="calendar-day">6</div>
+                <div class="calendar-day">7</div>
+                <div class="calendar-day">
+                    8
+                    <div class="match-indicator">7 partidos</div>
+                </div>
+                <div class="calendar-day">
+                    9
+                    <div class="match-indicator">Clásico</div>
+                </div>
+                
+                <!-- Más días del mes... -->
+            </div>
+        </section>
+        
+        <!-- Sección 5: Estadísticas de Jugadores -->
+        <section id="player-stats">
+            <h2><i class="fas fa-chart-line"></i>5. Estadísticas de Jugadores</h2>
+            <p>Los mejores jugadores según diferentes categorías:</p>
+            
+            <div class="stats-filters">
+                <button class="stats-filter active" data-stat="goles">Goleadores</button>
+                <button class="stats-filter" data-stat="asistencias">Asistencias</button>
+                <button class="stats-filter" data-stat="tarjetas">Tarjetas</button>
+                <button class="stats-filter" data-stat="paradas">Porteros</button>
+            </div>
+            
+            <div class="player-stats" id="goleadores-stats">
+                <div class="player-card">
+                    <div class="player-header">
+                        <div class="player-photo">HL</div>
+                        <div class="player-info">
+                            <div class="player-name">Erling Haaland</div>
+                            <div class="player-team">Manchester City</div>
+                        </div>
+                    </div>
+                    <div class="player-stats-details">
+                        <div class="stat">
+                            <div class="stat-value">28</div>
+                            <div class="stat-label">Goles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Asistencias</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Partidos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="player-card">
+                    <div class="player-header">
+                        <div class="player-photo">KM</div>
+                        <div class="player-info">
+                            <div class="player-name">Kylian Mbappé</div>
+                            <div class="player-team">PSG</div>
+                        </div>
+                    </div>
+                    <div class="player-stats-details">
+                        <div class="stat">
+                            <div class="stat-value">25</div>
+                            <div class="stat-label">Goles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">6</div>
+                            <div class="stat-label">Asistencias</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">26</div>
+                            <div class="stat-label">Partidos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="player-card">
+                    <div class="player-header">
+                        <div class="player-photo">RJ</div>
+                        <div class="player-info">
+                            <div class="player-name">Robert Lewandowski</div>
+                            <div class="player-team">Barcelona</div>
+                        </div>
+                    </div>
+                    <div class="player-stats-details">
+                        <div class="stat">
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">Goles</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Asistencias</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">27</div>
+                            <div class="stat-label">Partidos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>SportNews - Tu fuente confiable de noticias deportivas</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sección 2: Selector de Liga
+        const leagueButtons = document.querySelectorAll('.league-btn');
+        const laligaTable = document.getElementById('laliga-table');
+        const premierTable = document.getElementById('premier-table');
+        
+        leagueButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                leagueButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Añadir clase active al botón seleccionado
+                this.classList.add('active');
+                
+                // Ocultar todas las tablas
+                laligaTable.style.display = 'none';
+                premierTable.style.display = 'none';
+                
+                // Mostrar la tabla correspondiente
+                const league = this.getAttribute('data-league');
+                if (league === 'laliga') {
+                    laligaTable.style.display = 'table';
+                } else if (league === 'premier') {
+                    premierTable.style.display = 'table';
+                }
+            });
+        });
+        
+        // Sección 4: Calendario de Partidos
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+        
+        prevMonthBtn.addEventListener('click', function() {
+            alert('Mostrando calendario del mes anterior');
+        });
+        
+        nextMonthBtn.addEventListener('click', function() {
+            alert('Mostrando calendario del próximo mes');
+        });
+        
+        // Sección 5: Estadísticas de Jugadores
+        const statsFilters = document.querySelectorAll('.stats-filter');
+        
+        statsFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                // Remover clase active de todos los filtros
+                statsFilters.forEach(f => f.classList.remove('active'));
+                
+                // Añadir clase active al filtro seleccionado
+                this.classList.add('active');
+                
+                // Aquí iría la lógica para cambiar las estadísticas mostradas
+                const statType = this.getAttribute('data-stat');
+                alert(`Mostrando estadísticas de: ${statType}`);
+            });
+        });
+        
+        // Sección 1: Actualizar Resultados
+        const refreshScoresBtn = document.getElementById('refresh-scores');
+        
+        refreshScoresBtn.addEventListener('click', function() {
+            // Simular actualización de resultados
+            const liveBadges = document.querySelectorAll('.live-badge');
+            liveBadges.forEach(badge => {
+                if (badge.textContent === 'EN VIVO') {
+                    // Simular cambio de marcador
+                    const scoreElement = badge.closest('.match-card').querySelector('.score');
+                    const currentScore = scoreElement.textContent.split(' - ');
+                    const homeScore = parseInt(currentScore[0]);
+                    const awayScore = parseInt(currentScore[1]);
+                    
+                    // Añadir un gol aleatorio
+                    if (Math.random() > 0.7) {
+                        scoreElement.textContent = `${homeScore + 1} - ${awayScore}`;
+                    } else if (Math.random() > 0.7) {
+                        scoreElement.textContent = `${homeScore} - ${awayScore + 1}`;
+                    }
+                    
+                    // Actualizar minuto
+                    const minuteElement = badge.closest('.match-card').querySelector('.match-status span');
+                    const currentMinute = parseInt(minuteElement.textContent);
+                    if (currentMinute < 90) {
+                        minuteElement.textContent = `${currentMinute + 1}'`;
+                    } else {
+                        badge.textContent = 'Finalizado';
+                        badge.style.backgroundColor = '#6b7280';
+                    }
+                }
+            });
+            
+            // Efecto visual de actualización
+            this.innerHTML = '<i class="fas fa-check"></i> Resultados Actualizados';
+            this.style.backgroundColor = 'var(--accent)';
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-sync-alt"></i> Actualizar Resultados';
+                this.style.backgroundColor = 'var(--primary)';
+            }, 2000);
+        });
+        
+        // Interactividad para las tarjetas de noticias
+        const newsCards = document.querySelectorAll('.news-card');
+        
+        newsCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.news-title').textContent;
+                alert(`Abriendo noticia: ${title}`);
+            });
+        });
+    </script>
+</body>
+</html>
